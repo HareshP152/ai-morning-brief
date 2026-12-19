@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning AI Brief</title>
+<meta name="claude:search" content="The Morning AI Brief, Saturday 2 January 2027: a quiet day for new models. A one-page daily AI newspaper with the top story (New York's RAISE Act for big AI developers takes effect), new open models, new paid models, new trending GitHub repos, what is new in AI, what is being said on X, and AI hacks and security tips, each with a source link and a note on how sure the facts are. Plain English newspaper layout. Also called AI daily digest, morning news, AI newsletter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,800;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: broadsheet front page. Masthead, lead story across the top, then three columns
+     (open models | paid models | repos), then a ruled list of shorter items. */
+  :root {
+    --paper: #f2f1ec;
+    --ink: #16181b;
+    --muted: #5b6068;
+    --rule: #c9c7be;
+    --accent: #1d3f6e;
+    --ok: #1f6b45;
+    --warn: #8a5a00;
+    --display: "Newsreader", "Georgia", "Times New Roman", serif;
+    --label: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #15171a; --ink: #ecebe6; --muted: #a0a4ab; --rule: #34373d;
+      --accent: #8fb4ec; --ok: #6cc596; --warn: #e0ad4d; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #15171a; --ink: #ecebe6; --muted: #a0a4ab; --rule: #34373d;
+    --accent: #8fb4ec; --ok: #6cc596; --warn: #e0ad4d; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--display); font-size: 17px; line-height: 1.5;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 20px 20px 48px; }
+
+  /* Masthead */
+  .strip {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font: 500 13px/1.3 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--rule); padding-bottom: 8px;
+  }
+  h1.title {
+    margin: 14px 0 4px; text-align: center; font-weight: 800; letter-spacing: -.01em;
+    font-size: clamp(36px, 8vw, 72px); line-height: 1.02; text-wrap: balance;
+  }
+  .tag { text-align: center; margin: 0 0 14px; font-style: italic; color: var(--muted); }
+  .double { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); height: 7px; margin: 0 0 22px; }
+
+  /* Confidence legend and badges */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 400 13px/1.4 var(--label); color: var(--muted); margin: 0 0 22px; }
+  .badge {
+    display: inline-block; font: 600 11px/1 var(--label); letter-spacing: .07em; text-transform: uppercase;
+    padding: 4px 6px 3px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; vertical-align: 2px;
+  }
+  .b-data { color: var(--ok); }
+  .b-press { color: var(--accent); }
+  .b-check { color: var(--warn); }
+
+  /* Section heads */
+  .kicker {
+    font: 600 13px/1.2 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+    margin: 0 0 6px;
+  }
+  h2.sec {
+    font-size: 26px; line-height: 1.15; margin: 0 0 4px; font-weight: 800; text-wrap: balance;
+    border-top: 3px solid var(--ink); padding-top: 8px;
+  }
+  .sub { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+
+  /* Lead story */
+  .lead { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); margin-bottom: 26px; }
+  .lead h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.06; margin: 0 0 10px; font-weight: 800; text-wrap: balance; }
+  .lead p { margin: 0 0 12px; }
+  .facts { border-left: 1px solid var(--rule); padding-left: 24px; font-family: var(--label); font-size: 15px; }
+  .facts dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+  /* Three columns */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .col { padding: 0 22px; border-left: 1px solid var(--rule); min-width: 0; }
+  .col:first-child { padding-left: 0; border-left: 0; }
+  .col:last-child { padding-right: 0; }
+  .item { padding: 12px 0 14px; border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: 0; }
+  .item h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.2; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+  .item p { margin: 0 0 8px; font-size: 16px; }
+  .meta { font: 400 13px/1.5 var(--label); color: var(--muted); margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+  .rank { font: 800 28px/1 var(--display); color: var(--accent); margin-right: 8px; }
+  .note { font-size: 14px; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: 8px; margin-top: 8px; }
+
+  /* Short news */
+  .news { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; column-rule: 1px solid var(--rule); }
+  .news li { break-inside: avoid; padding: 10px 0 12px; border-bottom: 1px solid var(--rule); }
+  .news strong { font-weight: 600; }
+
+  .wide { margin-top: 34px; }
+  footer { margin-top: 40px; border-top: 3px solid var(--ink); padding-top: 12px; font: 400 14px/1.55 var(--label); color: var(--muted); }
+  footer h4 { margin: 0 0 6px; font: 600 13px/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+  footer p { margin: 0 0 8px; max-width: 80ch; }
+
+  @media (max-width: 860px) {
+    .lead { grid-template-columns: 1fr; gap: 16px; }
+    .facts { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 14px; }
+    .cols { grid-template-columns: 1fr; }
+    .col, .col:first-child, .col:last-child { padding: 0; border-left: 0; margin-bottom: 30px; }
+    .news { columns: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="strip">
+    <span>Saturday, 2 January 2027</span>
+    <span>Edition 15</span>
+    <span>Data fetched 2 Jan</span>
+  </div>
+  <h1 class="title">The Morning AI Brief</h1>
+  <p class="tag">One page every morning: new models, trending GitHub repos, and what's new in AI.</p>
+  <div class="double" aria-hidden="true"></div>
+
+  <p class="legend">
+    <span><span class="badge b-data">API data</span> taken straight from Hugging Face / GitHub</span>
+    <span><span class="badge b-press">Reported</span> covered by several news sites</span>
+    <span><span class="badge b-check">Verify</span> a single source, or sources disagree</span>
+  </p>
+
+  <!-- LEAD -->
+  <section class="lead" aria-labelledby="lead-h">
+    <div>
+      <p class="kicker">Top story &middot; AI rules &middot; A quiet day for new models</p>
+      <h2 id="lead-h">New York's AI safety law for the biggest AI developers starts on 1 January</h2>
+      <p>It is a quiet day: I found no new model from the main labs, so the best new item is a rule change. New York's RAISE Act, a law about the safety of the largest &ldquo;frontier&rdquo; AI models, is scheduled to take effect on 1 January 2027. Sources agree on that date. I found no report of a delay, but I also found no news article from the last day that confirms it went live.</p>
+      <p>In short, big developers of frontier models must register with a new state office, file disclosure statements, and report serious safety incidents within 72 hours. That is a stricter clock than California's 15-day window, according to law-firm notes. The state attorney general can bring civil cases for missed reports or false statements. One summary of the governor's office release puts the first-offense penalty at up to $1 million, but other accounts give different numbers, so check the law before you quote a figure. Law firms also warn that the US Justice Department has a task force that may challenge state AI laws, so the law's future is not certain. If you do not build or sell frontier models, this changes nothing for you today; it matters for the big labs and for anyone who buys from them.</p>
+      <p class="meta"><span class="badge b-press">Reported</span> Source: <a href="https://governor.ny.gov/news/ai-safety-governor-hochul-announces-next-steps-regulate-major-ai-developers-and-protect-new">Governor of New York</a>, <a href="https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027">Wiley</a>, <a href="https://www.skadden.com/insights/publications/2026/01/new-york-enacts-ai-transparency-law">Skadden</a></p>
+    </div>
+    <aside class="facts" aria-label="RAISE Act at a glance">
+      <dl>
+        <dt>Law</dt><dd>New York RAISE Act</dd>
+        <dt>Starts</dt><dd>1 Jan 2027 (scheduled)</dd>
+        <dt>Who it covers</dt><dd>Large developers of frontier AI models</dd>
+        <dt>Main duties</dt><dd>Register, file disclosures, report serious incidents in 72 hours</dd>
+        <dt>Enforced by</dt><dd>State attorney general; new state office (DIGIT)</dd>
+        <dt>Penalty</dt><dd>Reports differ; one says up to $1 million for a first breach</dd>
+        <dt>Risk</dt><dd>Possible federal challenge</dd>
+      </dl>
+    </aside>
+  </section>
+
+  <!-- THREE COLUMNS -->
+  <div class="cols">
+
+    <section class="col" aria-labelledby="open-h">
+      <p class="kicker">Open source</p>
+      <h2 class="sec" id="open-h">New open models</h2>
+      <p class="sub">Nothing new since yesterday.</p>
+
+      <p class="note">Still trending, with today's numbers: <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a> (4,303 likes, 284,439 downloads), <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5">MiniCPM-o-5_5</a> (1,113 likes), <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> (12,887), <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek-V4.1-Flash-1214</a> (5,821), <a href="https://huggingface.co/facebook/stem-fission">stem-fission</a> (460), Muse-Glimmer-1.5-30B (2,697). Models with the license &ldquo;other&rdquo; (Mistral NemoChonk Nano, GLM-5.4, River-1-Base, Agnes-3.1-Pro) are also unchanged: read the license before any work use. <span class="badge b-data">API data</span></p>
+    </section>
+
+    <section class="col" aria-labelledby="paid-h">
+      <p class="kicker">Paid</p>
+      <h2 class="sec" id="paid-h">New paid models</h2>
+      <p class="sub">Only launches that were not on earlier pages.</p>
+
+      <p>Nothing new since yesterday. I found no new paid model launch from OpenAI, Anthropic, Google, xAI or Meta. One reader note: there is a price change, not a launch, in the news list below.</p>
+
+      <p class="note">Still current: Claude Opus 5.6 and Sonnet 5.6 from 21 December; ByteDance's SeedWorld preview (invited partners only) from the previous page.</p>
+    </section>
+
+    <section class="col" aria-labelledby="repo-h">
+      <p class="kicker">GitHub</p>
+      <h2 class="sec" id="repo-h">Top 3 AI repos</h2>
+      <p class="sub">The top three are the same as yesterday, so nothing is repeated here. One small new repo is below. Read the code before you install anything from a new repo.</p>
+
+      <p class="kicker">More new repos</p>
+      <article class="item">
+        <h3><a href="https://github.com/SenmuuuuW/dsh-Grind">SenmuuuuW/dsh-Grind</a></h3>
+        <p class="meta"><span class="badge b-data">API data</span> 1,409 &#9733; &middot; TypeScript &middot; 25 Dec</p>
+        <p>A whiteboard tutor that sits on top of the &ldquo;DeepSeek Harness&rdquo; tool. Going by its short description, you circle the part you did not understand and ask about it, then you explain it back yourself. The description is in Chinese. I did not read the README, so check platforms and license before use.</p>
+      </article>
+
+      <p class="note">Still trending, with today's star counts (<span class="badge b-data">API data</span>): <a href="https://github.com/DeadInternetStudios/wet-pixels">wet-pixels</a> (5,489), <a href="https://github.com/colombo-77/Trapman">Trapman</a> (2,645), <a href="https://github.com/anomalyco/bleed">bleed</a> (2,231), <a href="https://github.com/yetone/alma">alma</a> (8,637), <a href="https://github.com/context-dot-dev/blood-browser">blood-browser</a> (6,447), <a href="https://github.com/pingdotgg/t3os">t3os</a> (2,397), <a href="https://github.com/andrew-babo/gflow4ai">gflow4ai</a> (2,180), <a href="https://github.com/AliSharjeell/BUADive">BUADive</a> (1,779), <a href="https://github.com/AgentlyLabs/OpenFactory">OpenFactory</a> (1,726), <a href="https://github.com/qybaihe/skyphone">skyphone</a> (1,423). Stars this fast are sometimes fake, so be careful.</p>
+    </section>
+  </div>
+
+  <!-- SHORT NEWS -->
+  <section class="wide" aria-labelledby="news-h">
+    <p class="kicker">More news</p>
+    <h2 class="sec" id="news-h">What's new in AI</h2>
+    <p class="sub">Only items that are new since the last page. It is a quiet day, so the list is short.</p>
+    <ul class="news">
+      <li><strong>Google's API prices for its newest models go up.</strong> Several outlets report that Google ended the launch discounts on Gemini 4 Carbon and Gemini 4 Argon, doubling the input price to $4 per million tokens from $2, with cached input up to $0.20. Google's own pricing page also lists Gemini 3.8 Flash and 3.6 Flash doubling on 1 January 2027, from $0.75 to $1.50 per million input tokens. I could not confirm the exact date of the Carbon and Argon change, and one low-quality site claimed something different, so I ignored it. If you build on these models, check your bill and the <a href="https://ai.google.dev/gemini-api/docs/pricing">Google pricing page</a>. <span class="badge b-press">Reported</span> <a href="https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash">The Next Web</a>, <a href="https://www.techzine.eu/news/applications/146381/google-doubles-rates-for-gemini-4-carbon-and-argon-apis/">Techzine</a>, <a href="https://www.techrepublic.com/article/news-gemini-4-carbon-argon-api-prices/">TechRepublic</a></li>
+    </ul>
+  </section>
+
+  <!-- FROM X -->
+  <section class="wide" aria-labelledby="x-h">
+    <p class="kicker">Social</p>
+    <h2 class="sec" id="x-h">From X (Twitter)</h2>
+    <p class="sub">What is being talked about on X. Many AI accounts there only repeat other people's news and some post rumors, so treat these as leads and check the source link before you rely on them.</p>
+    <p>Nothing new since yesterday. My searches found no new post that I could confirm with a second source.</p>
+  </section>
+
+  <!-- AI HACKS & SECURITY -->
+  <section class="wide" aria-labelledby="sec-h">
+    <p class="kicker">Security</p>
+    <h2 class="sec" id="sec-h">AI Hacks &amp; Security</h2>
+    <p class="sub">Real incidents where AI helped attackers or where AI tools were attacked, and simple ways to protect yourself. Defensive information only.</p>
+    <p class="kicker">Hacked with AI</p>
+    <ul class="news">
+      <li><strong>Banks in Europe cut online services after a wave of attacks that reports link to AI.</strong> In late December, three Dutch banks (NIBC, Ayvens Bank and BNG) limited some online services, and a Belgian bank, Degroof Petercam, kept some services suspended into a second day. Hanseatic Bank in Germany reported a breach, and Bank of Valletta in Malta had a suspected attack that exposed some customer data and disrupted payments for three days. Reports tie the surge to tools that find and use software flaws faster, and the EU's cyber agency CERT-EU warned about attacks where automated agents look for weak spots. The attackers are not named, I found no confirmation that an AI acted alone in any single case, and I found no report of stolen customer money. <span class="badge b-check">Verify</span> <a href="https://www.ctvnews.ca/world/article/asia-europe-banks-tighten-cyber-defences-following-wave-of-attacks/">CTV News</a>, <a href="https://securityaffairs.com/206713/cyber-crime/cyberattacks-put-banks-on-alert-as-ai-accelerates-threats-against-financial-institutions.html">Security Affairs</a>, <a href="https://www.arabnews.com/world/three-dutch-banks-limit-service-due-to-cybersecurity-threats-3018168">Arab News</a></li>
+    </ul>
+    <p class="kicker">How to stay safe</p>
+    <ul class="news">
+      <li><strong>Turn on passkeys or app-based two-factor sign-in for your bank and email.</strong> When attackers automate, stolen or guessed passwords are the easiest way in. A passkey or an authenticator app blocks most of that, and SMS codes are weaker than both. <a href="https://securityaffairs.com/206713/cyber-crime/cyberattacks-put-banks-on-alert-as-ai-accelerates-threats-against-financial-institutions.html">Security Affairs</a></li>
+      <li><strong>During a bank outage, do not trust messages about it.</strong> When a bank limits its services, scammers send fake &ldquo;your account is restricted&rdquo; texts and emails. Open the official app or type the bank's address yourself, and never tap a link in a message. <a href="https://www.ctvnews.ca/world/article/asia-europe-banks-tighten-cyber-defences-following-wave-of-attacks/">CTV News</a></li>
+      <li><strong>Install updates quickly.</strong> Reports say AI tools help attackers find and use software flaws faster, so the time between a fix being published and it being attacked is getting shorter. Turn on automatic updates for your phone, computer and router. <a href="https://securityaffairs.com/206713/cyber-crime/cyberattacks-put-banks-on-alert-as-ai-accelerates-threats-against-financial-institutions.html">Security Affairs</a></li>
+    </ul>
+  </section>
+  <!-- HACKER ATTACKS -->
+  <section class="wide" aria-labelledby="atk-h">
+    <p class="kicker">Security</p>
+    <h2 class="sec" id="atk-h">Hacker Attacks This Week</h2>
+    <p class="sub">Attacks on companies and government services from about 26 December to 2 January, India first, whether or not AI was involved. Some began a few days earlier and had news this week.</p>
+    <p class="kicker">India</p>
+    <ul class="news">
+      <li><strong>Banks are under a wave of cyber incidents, and regulators met about it.</strong> Reports count eight to ten lenders reporting problems in about two weeks. On 28 December the government met regulators and security agencies, and the IT Secretary called cybersecurity the top priority. One report says there is no sign so far that this is one coordinated attack. Figures given to the Rajya Sabha show 384 cyber incidents in 2026 up to 21 December, against 181 in 2025, with reported losses of about &#8377;4.19 billion. <span class="badge b-press">Reported</span> <a href="https://theprint.in/tech/regulators-agencies-meet-after-9-banks-targeted-it-secy-says-cybersecurity-highest-priority/3138524/">ThePrint</a>, <a href="https://thenextweb.com/news/indian-banks-cyber-incidents-regulators-meet-axis-saraswat">The Next Web</a>, <a href="https://thecyberexpress.com/rbi-regulated-entities-cyber-incidents-2026/">The Cyber Express</a></li>
+      <li><strong>Bank of Maharashtra: arrests over a theft of about &#8377;925 million.</strong> Police say money was moved out between 14 and 17 December through the bank's corporate banking portal, spread across 57 banks. Pune police arrested a couple on 27 December, accused of running accounts used to receive stolen money, and more arrests were reported after that. Most of the money had not been recovered in the latest reports. An arrest is not proof of guilt. <span class="badge b-press">Reported</span> <a href="https://deccanherald.com/india/maharashtra/bank-of-maharashtra-cyber-fraud-couple-arrested-in-pune-cash-bank-cards-seized-in-raids-4268871">Deccan Herald</a>, <a href="https://www.outlookindia.com/national/pune-couple-arrested-in-rs-9254-crore-bank-of-maharashtra-cyber-fraud">Outlook</a></li>
+      <li><strong>Saraswat Bank took its app, internet banking and website offline on 27 December.</strong> The bank called it a precaution after a cyber incident and said no customer account was affected. I could not confirm that all services are back. <span class="badge b-press">Reported</span> <a href="https://www.freepressjournal.in/mumbai/after-bank-of-maharashtra-saraswat-bank-faces-suspected-cyberattack-temporarily-suspends-mobile-and-internet-banking-services">Free Press Journal</a>, <a href="https://www.deccanherald.com/india/union-government-accords-highest-priority-to-cybersecurity-amid-spate-of-bank-breaches-4269842">Deccan Herald</a></li>
+      <li><strong>Axis Bank and Bandhan Bank also reported incidents.</strong> Axis told the stock exchanges on 27 December, and Bandhan on 28 December. Both said banking services kept working. Neither said what happened or whether any customer data was touched. <span class="badge b-press">Reported</span> <a href="https://www.deccanherald.com/india/union-government-accords-highest-priority-to-cybersecurity-amid-spate-of-bank-breaches-4269842">Deccan Herald</a>, <a href="https://thefederal.com/category/business/bandhan-bank-latest-lender-report-cyber-incident-cyberattacks-mount-267804">The Federal</a></li>
+      <li><strong>Rajasthan took more than 100 government websites offline after a suspected ransomware attack.</strong> It was detected on 24 December. Online banking at 29 district cooperative banks and the Apex Bank was disrupted. Officials said more than 60 percent of digital services were back by 26 December, and a minister said the attempt failed and no data was stolen. Some department sites were still offline on 27 December. <span class="badge b-press">Reported</span> <a href="https://www.tribuneindia.com/news/rajasthan/officials-say-rajasthan-govts-digital-services-restored-after-precautionary-shutdown">The Tribune</a>, <a href="https://www.thedailyjagran.com/india/news/rajasthan-cyberattack-enters-3rd-day-over-100-govt-websites-down-30-lakh-farmers-face-trouble-10341410">Daily Jagran</a></li>
+      <li><strong>Bengaluru's power company BESCOM was hit by ransomware.</strong> Its rooftop solar website and app went down after an attack on 24 December, and a police case has been filed. The company's complaint names the LockBit 3.0 ransomware; I found no independent check of that. <span class="badge b-press">Reported</span> <a href="https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-power-utilitys-server-hit-by-lockbit-30-ransomware-attack-fir-filed-4268484">Deccan Herald</a>, <a href="https://www.siasat.com/lockbit-suspected-in-bescom-cyberattack-pm-surya-ghar-services-hit-3609219/">Siasat</a></li>
+    </ul>
+    <p class="kicker">Around the world</p>
+    <ul class="news">
+      <li><strong>Vodafone UK says an outsider got into part of its systems.</strong> It was spotted on 22 December and customers were told on 27 December. Press reports say fewer than 25,000 customers are affected and that some bank details may be exposed. The company has not said how the attacker got in or whether data was copied out. <span class="badge b-press">Reported</span> <a href="https://bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers">BleepingComputer</a>, <a href="https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/amp/">SecurityWeek</a></li>
+      <li><strong>The US cyber agency CISA warned that three business products are being attacked.</strong> On 30 December it listed eight flaws in Trellix HX Console, PaperCut print management software and VMware vCenter as actively exploited. If your office runs any of these, ask your IT team to update or block internet access to them now. <span class="badge b-press">Reported</span> <a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4">CISA</a>, <a href="https://www.secnews.gr/en/762825/cisa-kev-trellix-papercut-vmware-vcenter/">SecNews</a></li>
+      <li><strong>Europe: several banks limited online services.</strong> Dutch, Belgian, German and Maltese banks were affected in late December. Details are in the AI Hacks &amp; Security section above.</li>
+      <li><strong>A ransomware group claims it stole data from TDK, the Japanese electronics maker.</strong> The group, Brain Cipher, says it took 315GB from TDK's European operations. This is the group's own claim, listed on 31 December, and I found no confirmation from TDK. <span class="badge b-check">Verify</span> <a href="https://breachnews.com/ransomware/tdk-brain-cipher-alleged-european-data-theft/">BreachNews</a></li>
+    </ul>
+    <p class="note"><strong>If money leaves your account in India:</strong> call the cyber fraud helpline 1930 at once, report it at <a href="https://cybercrime.gov.in">cybercrime.gov.in</a>, and tell your bank. Speed matters. Never share an OTP, even with someone who says they are from your bank.</p>
+  </section>
+</div>
+</body>
+</html>
